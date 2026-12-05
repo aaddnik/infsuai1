@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Котейня">
+    <rect width="32" height="32" rx="8" fill="#C87D55"/>
+    <g fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 13h13v7a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5z"/>
+        <path d="M20 15h2a3 3 0 0 1 0 6h-2"/>
+        <path d="M10 9c-.8-1 .8-1.6 0-2.6"/>
+        <path d="M14 9c-.8-1 .8-1.6 0-2.6"/>
+        <path d="M18 9c-.8-1 .8-1.6 0-2.6"/>
+    </g>
+</svg>

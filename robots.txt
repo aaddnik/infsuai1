@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://koteinya.ru/sitemap.xml
