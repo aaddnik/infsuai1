@@ -1,0 +1,20 @@
+{
+    "name": "Котейня — место, где живёт уют",
+    "short_name": "Котейня",
+    "description": "Уютная городская кофейня: спешелти-кофе, свежая выпечка и десерты ручной работы.",
+    "lang": "ru",
+    "dir": "ltr",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#FAF6F2",
+    "theme_color": "#FAF6F2",
+    "icons": [
+        {
+            "src": "assets/img/favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ]
+}

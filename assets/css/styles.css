@@ -1,22 +1,33 @@
 /* =========================================================
    Котейня — стили
-   Слои: токены → база → утилиты/доступность → компоненты → адаптив
+   Слои: токены → база → утилиты/доступность → компоненты → адаптив → печать
    ========================================================= */
 
 /* ---------- Токены ---------- */
 :root {
+    color-scheme: light;
+
     --cream: #FAF6F2;
     --espresso: #2C1E16;
+    --espresso-deep: #211710;
     --caramel: #C87D55;
     --caramel-dark: #A9613C;
+    --caramel-light: #DCA181;
     --beige: #F0E6DD;
     --muted: #6E5A4C; /* затемнён для контраста ≥ 4.5:1 на --cream */
+    --muted-on-dark: #C9B9AF;
+    --cream-on-dark: #F1E5DD;
     --white: #FFFFFF;
     --radius: 22px;
     --shadow: 0 12px 35px rgba(44, 30, 22, .07);
     --heading: 'Playfair Display', Georgia, serif;
     --body: 'DM Sans', sans-serif;
     --focus: #A9613C;
+
+    /* Полупрозрачные подложки (без/со размытием) */
+    --overlay: rgba(44, 30, 22, .72);
+    --overlay-solid: rgba(44, 30, 22, .85);
+    --header-bg: rgba(250, 246, 242, .94);
 }
 
 /* ---------- База ---------- */
@@ -36,7 +47,15 @@ body {
     background: var(--cream);
     color: var(--espresso);
     line-height: 1.65;
+    /* hidden — fallback для браузеров без поддержки clip */
     overflow-x: hidden;
+}
+
+/* clip не создаёт контейнер прокрутки и не ломает position: sticky */
+@supports (overflow: clip) {
+    body {
+        overflow-x: clip;
+    }
 }
 
 a {
@@ -47,6 +66,7 @@ a {
 img {
     display: block;
     width: 100%;
+    height: auto;
     object-fit: cover;
 }
 
@@ -136,7 +156,7 @@ button {
     min-height: 48px;
     padding: 15px 25px;
     border-radius: 50px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     border: 1px solid transparent;
     cursor: pointer;
@@ -170,9 +190,17 @@ button {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(250, 246, 242, .94);
-    backdrop-filter: blur(15px);
+    background: var(--header-bg);
     border-bottom: 1px solid rgba(44, 30, 22, .06);
+}
+
+/* Размытие только там, где backdrop-filter поддерживается */
+@supports ((backdrop-filter: blur(15px)) or (-webkit-backdrop-filter: blur(15px))) {
+    .header {
+        background: rgba(250, 246, 242, .82);
+        -webkit-backdrop-filter: blur(15px);
+        backdrop-filter: blur(15px);
+    }
 }
 
 .navbar {
@@ -214,7 +242,7 @@ button {
 }
 
 .nav-links a {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     transition: color .3s;
 }
@@ -226,7 +254,7 @@ button {
 .nav-cta {
     min-height: 44px;
     padding: 12px 20px;
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .menu-toggle {
@@ -332,7 +360,7 @@ button {
 .hero-note {
     position: absolute;
     bottom: 25px;
-    left: -35px;
+    left: 0;
     background: white;
     border-radius: 17px;
     padding: 17px 21px;
@@ -340,6 +368,7 @@ button {
     display: flex;
     align-items: center;
     gap: 13px;
+    max-width: calc(100% + 35px);
 }
 
 .hero-note-icon {
@@ -354,12 +383,12 @@ button {
 
 .hero-note strong {
     display: block;
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .hero-note small {
     color: var(--muted);
-    font-size: 11px;
+    font-size: 12px;
 }
 
 /* ---------- Values ---------- */
@@ -481,7 +510,7 @@ button {
 
 .menu-card p {
     color: var(--muted);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.7;
 }
 
@@ -491,7 +520,7 @@ button {
     color: var(--caramel-dark);
     text-transform: uppercase;
     letter-spacing: 1.5px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
 }
 
@@ -529,11 +558,18 @@ button {
     right: 18px;
     padding: 13px 16px;
     color: white;
-    background: rgba(44, 30, 22, .72);
-    backdrop-filter: blur(8px);
+    background: var(--overlay-solid);
     border-radius: 12px;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
+}
+
+@supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+    .gallery-caption {
+        background: var(--overlay);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+    }
 }
 
 /* ---------- Reviews ---------- */
@@ -581,12 +617,12 @@ button {
 
 .review-author strong {
     display: block;
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .review-author small {
     color: var(--muted);
-    font-size: 11px;
+    font-size: 12px;
 }
 
 /* ---------- Contacts ---------- */
@@ -596,11 +632,11 @@ button {
 }
 
 .contacts .section-label {
-    color: #DCA181;
+    color: var(--caramel-light);
 }
 
 .contacts .section-description {
-    color: #C9B9AF;
+    color: var(--muted-on-dark);
 }
 
 .contacts-grid {
@@ -625,8 +661,8 @@ button {
 .contact-icon {
     width: 44px;
     height: 44px;
-    background: rgba(255,255,255,.09);
-    color: #DCA181;
+    background: rgba(255, 255, 255, .09);
+    color: var(--caramel-light);
     border-radius: 13px;
     display: grid;
     place-items: center;
@@ -646,70 +682,78 @@ button {
 
 .contact-item p,
 .contact-item a {
-    color: #C9B9AF;
-    font-size: 13px;
+    color: var(--muted-on-dark);
+    font-size: 14px;
 }
 
 .contact-item a:hover {
     color: white;
 }
 
+/* Карта */
 .map-card {
-    min-height: 330px;
+    position: relative;
+    min-height: 380px;
     border-radius: 25px;
-    background:
-        linear-gradient(rgba(44,30,22,.28), rgba(44,30,22,.55)),
-        url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=85') center/cover;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    overflow: hidden;
+    background: var(--beige);
+    box-shadow: var(--shadow);
+}
+
+.map-embed {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.map-overlay {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    padding: 22px;
+    border-radius: 18px;
+    background: var(--overlay-solid);
+    color: var(--cream);
     text-align: center;
-    padding: 30px;
 }
 
-.map-pin {
-    width: 65px;
-    height: 65px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: white;
-    color: var(--caramel-dark);
-    margin-bottom: 20px;
+@supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+    .map-overlay {
+        background: var(--overlay);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+    }
 }
 
-.map-pin svg {
-    width: 30px;
-    height: 30px;
-}
-
-.map-card h3 {
+.map-overlay h3 {
     font-family: var(--heading);
-    font-size: 27px;
-    margin-bottom: 10px;
+    font-size: 24px;
+    margin-bottom: 8px;
 }
 
-.map-card p {
-    font-size: 12px;
-    color: #F1E5DD;
-    margin-bottom: 22px;
+.map-overlay p {
+    font-size: 13px;
+    color: var(--cream-on-dark);
+    margin-bottom: 16px;
 }
 
-.map-card .btn {
+.map-overlay .btn {
     background: white;
     color: var(--espresso);
 }
 
-.map-card .btn:hover {
+.map-overlay .btn:hover {
     background: var(--caramel);
     color: white;
 }
 
 /* ---------- Footer ---------- */
 .footer {
-    background: #211710;
-    color: #C9B9AF;
+    background: var(--espresso-deep);
+    color: var(--muted-on-dark);
     padding: 28px 0;
 }
 
@@ -744,7 +788,7 @@ button {
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    border: 1px solid rgba(255,255,255,.15);
+    border: 1px solid rgba(255, 255, 255, .15);
     display: grid;
     place-items: center;
     transition: .3s;
@@ -813,7 +857,7 @@ button {
         gap: 0;
         padding: 10px 22px 20px;
         background: var(--cream);
-        border-bottom: 1px solid rgba(44,30,22,.08);
+        border-bottom: 1px solid rgba(44, 30, 22, .08);
         box-shadow: var(--shadow);
         opacity: 0;
         visibility: hidden;
@@ -928,7 +972,7 @@ button {
     }
 
     .map-card {
-        min-height: 280px;
+        min-height: 320px;
     }
 
     .footer-content {
@@ -966,5 +1010,72 @@ button {
         scroll-behavior: auto !important;
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
+    }
+}
+
+/* ---------- Печать ---------- */
+@media print {
+    .header,
+    .skip-link,
+    .menu-toggle,
+    .nav-cta,
+    .hero-actions,
+    .socials,
+    .map-card {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+        color: #000;
+        overflow: visible;
+    }
+
+    .section {
+        padding: 16px 0;
+        break-inside: avoid;
+    }
+
+    .values,
+    .atmosphere,
+    .contacts {
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    .contacts .section-label,
+    .contacts .section-description,
+    .contact-item p,
+    .contact-item a,
+    .contact-item strong {
+        color: #000 !important;
+    }
+
+    .contact-icon {
+        background: #eee !important;
+        color: #000 !important;
+    }
+
+    .value-card,
+    .menu-card,
+    .review-card {
+        box-shadow: none !important;
+        border: 1px solid #ddd;
+    }
+
+    .menu-card img,
+    .gallery-item img,
+    .hero-image > img {
+        max-height: 240px;
+        object-fit: cover;
+    }
+
+    a {
+        text-decoration: underline;
+    }
+
+    .section-title,
+    .hero h1 {
+        color: #000 !important;
     }
 }
