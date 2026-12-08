@@ -5,6 +5,7 @@ name: Deploy static site # название workflow (видно на вклад
 on:
   push:
     branches: [ main ]
+  workflow_dispatch:
 # Права доступа, необходимые для публикации на GitHub Pages
 permissions:
   contents: read # чтение файлов репозитория
