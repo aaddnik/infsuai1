@@ -26,7 +26,9 @@ jobs:
       - name: Lint HTML and CSS
         run: |
           npx --yes htmlhint "**/*.html"
-          npx --yes stylelint "**/*.css" --config '{"extends": "stylelint-config-standard"}' --allow-empty-input
+          echo '{"extends": "stylelint-config-standard"}' > .stylelintrc.json
+          npx --yes -p stylelint -p stylelint-config-standard stylelint "**/*.css" --allow-empty-input
+          rm .stylelintrc.json
       # Шаг 2. Подготовить окружение GitHub Pages
       - name: Setup Pages
         uses: actions/configure-pages@v5
