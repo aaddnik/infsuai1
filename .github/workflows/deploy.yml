@@ -19,9 +19,14 @@ jobs:
       # ссылка на опубликованный сайт появится в сводке запуска
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-    # Шаг 1. Скопировать файлы репозитория на виртуальную машину
+      # Шаг 1. Скопировать файлы репозитория на виртуальную машину
       - name: Checkout repository
         uses: actions/checkout@v4
+      # Линтинг HTML/CSS
+      - name: Lint HTML and CSS
+        run: |
+          npx --yes htmlhint "**/*.html"
+          npx --yes stylelint "**/*.css" --config '{"extends": "stylelint-config-standard"}' --allow-empty-input
       # Шаг 2. Подготовить окружение GitHub Pages
       - name: Setup Pages
         uses: actions/configure-pages@v5
